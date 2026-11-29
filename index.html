@@ -178,22 +178,22 @@
 
   <!-- 初次入園歡迎遮罩（無登入門檻，可選行者身分與暱稱） -->
   <div id="welcomeOverlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-    <div class="modal-card welcome-card" style="padding:0;overflow:hidden;">
+    <div class="modal-card welcome-card">
       <div class="welcome-hero">
         <img src="assets/hero-welcome.jpg" alt="雲霧繚繞的法鼓山與法華鐘樓水彩畫" />
         <div class="welcome-hero-shade"></div>
         <span class="welcome-badge" style="position:relative;z-index:2;margin-bottom:0;">法鼓山世界佛教教育園區・2D 繪本禪行</span>
       </div>
-      <div style="padding:22px 26px 24px;">
+      <div class="welcome-body">
         <h2 id="welcomeTitle" class="welcome-title">歡迎來到心靈環保的山水淨土</h2>
-        <p style="margin:0 0 14px;color:var(--ink-main);font-size:0.93rem;">
+        <p class="welcome-desc">
           在 2D 手繪水彩園區地圖上自由點擊漫步或用方向鍵／WASD 悠遊朝山，隨身使用下方「問訊、禮佛、108 念珠、供養」法具，並與參學員「小蓮」隨時對話。
         </p>
 
         <div id="welcomeRoleChooser" class="role-chooser"></div>
-        <input id="welcomeNickname" class="zen-input" type="text" maxlength="12" placeholder="可選填法名或暱稱（免註冊登入，進度存於本機）" style="margin:10px 0 18px;text-align:center;" />
+        <input id="welcomeNickname" class="zen-input welcome-nick-input" type="text" maxlength="12" placeholder="可選填法名或暱稱（免註冊登入，進度存於本機）" />
 
-        <button id="startTourBtn" type="button" class="zen-btn gold" style="font-size:1rem;padding:12px 30px;">
+        <button id="startTourBtn" type="button" class="zen-btn gold welcome-start-btn">
           🪷 合掌入山・開始參學
         </button>
       </div>

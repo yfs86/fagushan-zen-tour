@@ -1407,8 +1407,33 @@ textarea {
 /* ====== Welcome Overlay & Collection Modals ====== */
 .welcome-card {
   width: min(560px, 100%);
-  padding: 28px 28px 24px;
+  padding: 0;
   text-align: center;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.welcome-body {
+  padding: 20px 24px 22px;
+}
+
+.welcome-desc {
+  margin: 0 0 14px;
+  color: var(--ink-main);
+  font-size: 0.93rem;
+}
+
+.welcome-nick-input {
+  margin: 10px 0 16px;
+  text-align: center;
+}
+
+.welcome-start-btn {
+  font-size: 1rem;
+  padding: 12px 30px;
 }
 
 .welcome-badge {
@@ -1883,8 +1908,38 @@ textarea {
   .offering-grid {
     grid-template-columns: 1fr;
   }
+  .welcome-hero {
+    height: 100px;
+    padding-bottom: 8px;
+  }
+  .welcome-body {
+    padding: 12px 15px 16px;
+  }
+  .welcome-title {
+    font-size: 1.26rem;
+    margin-bottom: 6px;
+  }
+  .welcome-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
   .role-chooser {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .role-card {
+    padding: 7px 4px;
+  }
+  .welcome-nick-input {
+    margin: 8px 0 12px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+  .welcome-start-btn {
+    width: 100%;
+    padding: 11px 18px;
+    font-size: 0.95rem;
   }
   .hud-actions {
     gap: 5px;
