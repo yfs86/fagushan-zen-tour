@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法鼓山世界佛教教育園區・2D 手繪禪行互動導覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/quotes108.js"></script>
+  <script defer src="js/kb.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/rituals.js"></script>
+  <script defer src="js/guide.js"></script>
+  <script defer src="js/activities.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- 頂部控制列 -->
+  <header class="top-hud">
+    <div class="brand-area">
+      <div class="brand-seal" aria-hidden="true">法鼓</div>
+      <div>
+        <h1 class="brand-title">法鼓山世界佛教教育園區・繪本禪行導覽</h1>
+        <p class="brand-subtitle">新北市金山區｜2D 手繪水彩地圖自由漫步・心靈環保淨土</p>
+      </div>
+    </div>
+
+    <nav class="hud-actions" aria-label="導覽工具列">
+      <span id="progressPill" class="progress-pill">🪷 已收集 0 / 11 心靈印記</span>
+      <button id="openQuotesBtn" type="button" class="hud-btn">📜 自在語籤匣</button>
+      <button id="openSoundBtn" type="button" class="hud-btn">🌊 耳根聲景</button>
+      <button id="openJournalBtn" type="button" class="hud-btn">📖 參學功課</button>
+      <button id="muteBtn" type="button" class="hud-btn active">🔊 音效開啟</button>
+    </nav>
+  </header>
+
+  <!-- 雲端佛堂風格靜心提示條（固定於頂部 HUD 下方，不遮擋操作鈕） -->
+  <div id="zenToastContainer" class="zen-toast-container" aria-live="polite"></div>
+
+  <!-- 官網五大分頁導覽列 -->
+  <nav class="main-tabs-bar" aria-label="園區五大主題導覽">
+    <div class="main-tabs-inner">
+      <button type="button" class="main-tab active" data-tab="intro">🗺️ 園區介紹（2D 手繪地圖）</button>
+      <button type="button" class="main-tab" data-tab="origin">📜 開山因緣</button>
+      <button type="button" class="main-tab" data-tab="traffic">🚌 交通資訊</button>
+      <button type="button" class="main-tab" data-tab="reservation">📅 預約參訪</button>
+      <button type="button" class="main-tab" data-tab="faq">❓ 常見問題</button>
+    </div>
+  </nav>
+
+  <!-- 主要內容舞台 -->
+  <main class="main-stage">
+    <!-- 分頁 1：園區介紹（2D 平面手繪地圖 + 5 大分類篩選） -->
+    <section id="tab-intro" class="tab-panel">
+      <div class="intro-banner">
+        <div class="intro-banner-text">
+          <strong>🌿 2D 平面自由漫步指引：</strong>可<strong>點擊地圖任意空地</strong>或使用鍵盤 <strong>WASD／方向鍵</strong>（<code>Shift</code> 加速）自由移動，走近景點按 <code>Enter</code> 或直接點擊地標即可參學！
+        </div>
+        <div style="font-size:0.84rem;color:var(--bamboo-green);font-weight:600;">
+          「身在哪裡，心在哪裡」
+        </div>
+      </div>
+
+      <div id="categoryFilterBar" class="category-bar" aria-label="景點分類篩選"></div>
+
+      <section class="map-frame" aria-label="法鼓山 2D 手繪園區互動地圖">
+        <div id="mapViewport" class="map-viewport">
+          <img class="map-image" src="assets/campus-map.jpg" alt="手繪法鼓山世界佛教教育園區水彩全圖" />
+          <div class="map-mist-overlay"></div>
+          <svg id="mapPathsSvg" class="map-paths-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          <div id="mapPins"></div>
+          <div id="pilgrimMarker" class="pilgrim-marker" style="left:69%;top:84%;">
+            <div id="pilgrimAura" class="pilgrim-aura hidden"></div>
+            <span id="pilgrimChip" class="pilgrim-chip">🚶 在家行者</span>
+          </div>
+          <div id="mapProximityBanner" class="map-proximity-banner hidden"></div>
+        </div>
+
+        <div id="stopStrip" class="stop-strip" aria-label="園區十一大站點列表"></div>
+      </section>
+    </section>
+
+    <!-- 分頁 2：開山因緣 -->
+    <section id="tab-origin" class="tab-panel hidden"></section>
+
+    <!-- 分頁 3：交通資訊 -->
+    <section id="tab-traffic" class="tab-panel hidden"></section>
+
+    <!-- 分頁 4：預約參訪 -->
+    <section id="tab-reservation" class="tab-panel hidden"></section>
+
+    <!-- 分頁 5：常見問題 -->
+    <section id="tab-faq" class="tab-panel hidden"></section>
+
+    <!-- 頁面底部聲明 -->
+    <footer class="site-footer" aria-label="網頁性質與官方資訊聲明">
+      <p style="margin:0;">
+        🌿 本網頁為體驗式 AI 設計，任何園區開放時間、預約規範、法會活動與交通等訊息，仍以
+        <a href="https://fagushan.ddm.org.tw/" target="_blank" rel="noopener noreferrer">法鼓山世界佛教教育園區官方網站</a>
+        為主。
+      </p>
+    </footer>
+  </main>
+
+  <!-- 雲端佛堂啟發之可收合隨身法具共修列 -->
+  <aside id="ritualDock" class="ritual-dock" aria-label="隨身法具共修工具列">
+    <button id="ritualFoldBtn" type="button" class="ritual-fold-btn" aria-expanded="true" title="收合或展開法具列">▾</button>
+    <div class="ritual-dock-items">
+      <button id="dockWenxunBtn" type="button" class="ritual-btn" title="合掌問訊">
+        <span class="ritual-icon">🙏</span><span class="ritual-label">問訊</span>
+      </button>
+      <button id="dockBowBtn" type="button" class="ritual-btn" title="禮佛一拜">
+        <span class="ritual-icon">🛐</span><span class="ritual-label">禮佛</span>
+      </button>
+      <button id="dockMalaBtn" type="button" class="ritual-btn" title="開啟 108 念珠">
+        <span class="ritual-icon">📿</span><span class="ritual-label">念珠</span>
+      </button>
+      <button id="dockOfferBtn" type="button" class="ritual-btn" title="四事供養（香、花、燈、茶）">
+        <span class="ritual-icon">🪷</span><span class="ritual-label">供養</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 站點詳情、現場參學員互動與禪修體驗彈窗 -->
+  <div id="stopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stopTitle">
+    <article class="modal-card">
+      <button id="stopModalClose" type="button" class="modal-close" aria-label="關閉視窗">✕</button>
+      <div class="scene-hero">
+        <img id="stopHeroImg" src="" alt="" title="點擊可放大鑑賞完整水彩畫作" />
+        <div id="stopImageSwitcher" class="scene-switcher hidden"></div>
+        <button id="zoomStopImgBtn" type="button" class="scene-zoom-btn">🔍 放大賞全圖</button>
+      </div>
+      <div class="modal-body">
+        <div class="stop-title-block">
+          <div id="stopCategoryTags" class="scene-tags-row"></div>
+          <h2 id="stopTitle" class="scene-title"></h2>
+          <p id="stopSubtitle" class="scene-subtitle"></p>
+        </div>
+        <p id="stopDesc" class="stop-desc"></p>
+        <ul id="stopHighlights" class="highlights-list"></ul>
+
+        <!-- 現場隨身參學員互動卡片 -->
+        <section id="spotGuideBox" class="spot-guide-card" aria-label="隨身參學員現場導覽互動"></section>
+
+        <!-- 本站專屬禪修靜心活動 -->
+        <section id="stopActivityBox" class="activity-panel"></section>
+      </div>
+    </article>
+  </div>
+
+  <!-- 手繪景點全圖鑑賞燈箱 -->
+  <div id="imageLightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="手繪景點全圖鑑賞">
+    <div class="lightbox-card">
+      <button id="lightboxClose" type="button" class="modal-close" aria-label="關閉全圖鑑賞">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- 108 念珠彈窗 & 四事供養彈窗 -->
+  <div id="malaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="108 隨身念珠"></div>
+  <div id="offeringModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="四事供養"></div>
+
+  <!-- 通用功能彈窗（自在語籤匣 / 耳根聲景 / 參學功課手札） -->
+  <div id="utilityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="utilityModalTitle">
+    <article class="modal-card" style="width:min(780px, 100%);">
+      <button id="utilityModalClose" type="button" class="modal-close" style="background:rgba(94,71,50,0.75);" aria-label="關閉視窗">✕</button>
+      <div class="modal-body">
+        <h2 id="utilityModalTitle" style="margin:0 0 14px;font-family:var(--font-serif);color:var(--earth-deep);padding-right:36px;"></h2>
+        <div id="utilityModalBody"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 初次入園歡迎遮罩（無登入門檻，可選行者身分與暱稱） -->
+  <div id="welcomeOverlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card welcome-card" style="padding:0;overflow:hidden;">
+      <div class="welcome-hero">
+        <img src="assets/hero-welcome.jpg" alt="雲霧繚繞的法鼓山與法華鐘樓水彩畫" />
+        <div class="welcome-hero-shade"></div>
+        <span class="welcome-badge" style="position:relative;z-index:2;margin-bottom:0;">法鼓山世界佛教教育園區・2D 繪本禪行</span>
+      </div>
+      <div style="padding:22px 26px 24px;">
+        <h2 id="welcomeTitle" class="welcome-title">歡迎來到心靈環保的山水淨土</h2>
+        <p style="margin:0 0 14px;color:var(--ink-main);font-size:0.93rem;">
+          在 2D 手繪水彩園區地圖上自由點擊漫步或用方向鍵／WASD 悠遊朝山，隨身使用下方「問訊、禮佛、108 念珠、供養」法具，並與參學員「小蓮」隨時對話。
+        </p>
+
+        <div id="welcomeRoleChooser" class="role-chooser"></div>
+        <input id="welcomeNickname" class="zen-input" type="text" maxlength="12" placeholder="可選填法名或暱稱（免註冊登入，進度存於本機）" style="margin:10px 0 18px;text-align:center;" />
+
+        <button id="startTourBtn" type="button" class="zen-btn gold" style="font-size:1rem;padding:12px 30px;">
+          🪷 合掌入山・開始參學
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隨身參學員「小蓮」浮動導覽對話助手 -->
+  <aside class="guide-widget" aria-label="隨身參學員導覽指引">
+    <div id="guideDrawer" class="guide-drawer hidden">
+      <div class="guide-drawer-head">
+        <span class="guide-drawer-title">🌿 隨身參學員・小蓮（即時問答）</span>
+        <button id="guideDrawerClose" type="button" class="guide-chip" aria-label="收合導覽對話">收合</button>
+      </div>
+      <div id="guideMessages" class="guide-messages"></div>
+      <div id="guideQuickActions" class="guide-quick-actions"></div>
+      <form id="guideForm" class="guide-input-row">
+        <input id="guideInput" class="zen-input" type="text" maxlength="60" placeholder="詢問法鼓山理念、禪修、生活煩惱或園區問題⋯" />
+        <button type="submit" class="zen-btn" style="padding:8px 14px;font-size:0.84rem;white-space:nowrap;">詢問</button>
+      </form>
+      <div style="margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <a href="https://ddc.shengyen.org/" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;color:var(--earth-brown);text-decoration:underline;">
+          📖 《法鼓全集》網路版
+        </a>
+        <a href="https://ask.shengyen.org/?chatHistoryOpen=true" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;color:var(--earth-brown);text-decoration:underline;">
+          🤖 《問問聖嚴師父》AI
+        </a>
+      </div>
+    </div>
+
+    <div class="guide-launcher-row">
+      <div id="guideBubblePreview" class="guide-bubble-preview" role="button" tabindex="0">
+        阿彌陀佛！點我可隨時提問法鼓山與禪修問題喔。
+      </div>
+      <button id="guideAvatarBtn" type="button" class="guide-avatar-btn" aria-label="開啟或收合隨身參學員小蓮">
+        <img src="assets/guide-avatar.png" alt="隨身參學員小蓮頭像" />
+      </button>
+    </div>
+  </aside>
+</body>
+</html>
